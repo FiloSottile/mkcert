@@ -175,6 +175,9 @@ func (m *mkcert) generateKey(rootCA bool) (crypto.PrivateKey, error) {
 
 func (m *mkcert) fileNames(hosts []string) (certFile, keyFile, p12File string) {
 	defaultName := strings.Replace(hosts[0], ":", "_", -1)
+	// URI names like https://example.com/ contain slashes, which would make
+	// the default file name point into a directory that doesn't exist.
+	defaultName = strings.Replace(defaultName, "/", "_", -1)
 	defaultName = strings.Replace(defaultName, "*", "_wildcard", -1)
 	if len(hosts) > 1 {
 		defaultName += "+" + strconv.Itoa(len(hosts)-1)
