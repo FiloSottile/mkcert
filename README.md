@@ -89,6 +89,10 @@ For Arch Linux users, [`mkcert`](https://archlinux.org/packages/extra/x86_64/mkc
 sudo pacman -Syu mkcert
 ```
 
+### FreeBSD
+
+Build from source as above. System trust uses `certctl rehash`; run `mkcert -install` as your normal user with `sudo` available for the system-store changes. The FreeBSD Firefox package already depends on `nss`, which provides `certutil`.
+
 ### Windows
 
 On Windows, use [Chocolatey](https://chocolatey.org)
@@ -118,7 +122,8 @@ mkcert supports the following root stores:
     * `update-ca-trust` (Fedora, RHEL, CentOS) or
     * `update-ca-certificates` (Ubuntu, Debian, OpenSUSE, SLES) or
     * `trust` (Arch)
-* Firefox (macOS and Linux only)
+* FreeBSD system store (with `certctl`)
+* Firefox (macOS, Linux, and FreeBSD)
 * Chrome and Chromium
 * Java (when `JAVA_HOME` is set)
 
