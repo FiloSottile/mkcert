@@ -6,6 +6,8 @@ jobs:
   release:
     name: Upload Release Asset
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Install Go
         uses: actions/setup-go@v2
@@ -15,6 +17,8 @@ jobs:
         uses: actions/checkout@v2
       - name: Build binaries
         run: |
+          CGO_ENABLED=0 GOOS=freebsd GOARCH=amd64 go build -o "mkcert-$(git describe --tags)-freebsd-amd64" -ldflags "-X main.Version=$(git describe --tags)"
+          CGO_ENABLED=0 GOOS=freebsd GOARCH=arm64 go build -o "mkcert-$(git describe --tags)-freebsd-arm64" -ldflags "-X main.Version=$(git describe --tags)"
           CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o "mkcert-$(git describe --tags)-linux-amd64" -ldflags "-X main.Version=$(git describe --tags)"
           CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=6 go build -o "mkcert-$(git describe --tags)-linux-arm" -ldflags "-X main.Version=$(git describe --tags)"
           CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o "mkcert-$(git describe --tags)-linux-arm64" -ldflags "-X main.Version=$(git describe --tags)"
