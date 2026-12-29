@@ -25,6 +25,7 @@ var (
 	}
 	firefoxPaths = []string{
 		"/usr/bin/firefox",
+		"/usr/bin/firefox-esr",
 		"/usr/bin/firefox-nightly",
 		"/usr/bin/firefox-developer-edition",
 		"/snap/firefox",
