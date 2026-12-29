@@ -238,24 +238,31 @@ func (m *mkcert) Run(args []string) {
 }
 
 func getCAROOT() string {
-	if env := os.Getenv("CAROOT"); env != "" {
+	return getCAROOTFor(runtime.GOOS, os.Getenv)
+}
+
+func getCAROOTFor(goos string, getenv func(string) string) string {
+	if env := getenv("CAROOT"); env != "" {
 		return env
 	}
 
 	var dir string
 	switch {
-	case runtime.GOOS == "windows":
-		dir = os.Getenv("LocalAppData")
-	case os.Getenv("XDG_DATA_HOME") != "":
-		dir = os.Getenv("XDG_DATA_HOME")
-	case runtime.GOOS == "darwin":
-		dir = os.Getenv("HOME")
+	case goos == "windows":
+		dir = getenv("LocalAppData")
+		if dir == "" {
+			return ""
+		}
+	case getenv("XDG_DATA_HOME") != "":
+		dir = getenv("XDG_DATA_HOME")
+	case goos == "darwin":
+		dir = getenv("HOME")
 		if dir == "" {
 			return ""
 		}
 		dir = filepath.Join(dir, "Library", "Application Support")
 	default: // Unix
-		dir = os.Getenv("HOME")
+		dir = getenv("HOME")
 		if dir == "" {
 			return ""
 		}
