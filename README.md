@@ -124,6 +124,12 @@ mkcert supports the following root stores:
 
 To only install the local root CA into a subset of them, you can set the `TRUST_STORES` environment variable to a comma-separated list. Options are: "system", "java" and "nss" (includes Firefox).
 
+## Removing the local CA from trust stores
+
+Run `mkcert -uninstall` to remove the local CA from the enabled trust stores. If you set `CAROOT` or `TRUST_STORES` when installing the CA, use the same settings here.
+
+This leaves `rootCA.pem` and `rootCA-key.pem` in the directory printed by `mkcert -CAROOT`.
+
 ## Advanced topics
 
 ### Advanced options
