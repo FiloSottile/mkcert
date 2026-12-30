@@ -113,7 +113,7 @@ If you're running into permission problems try running `mkcert` as an Administra
 mkcert supports the following root stores:
 
 * macOS system store
-* Windows system store
+* Windows Trusted Root Certification Authorities store for the current user. A service running under a different account may still reject certificates issued by this CA.
 * Linux variants that provide either
     * `update-ca-trust` (Fedora, RHEL, CentOS) or
     * `update-ca-certificates` (Ubuntu, Debian, OpenSUSE, SLES) or
