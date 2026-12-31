@@ -348,7 +348,7 @@ func storeEnabled(name string) bool {
 		return true
 	}
 	for _, store := range strings.Split(stores, ",") {
-		if store == name {
+		if strings.EqualFold(strings.TrimSpace(store), name) {
 			return true
 		}
 	}
